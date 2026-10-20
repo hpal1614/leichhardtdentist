@@ -2,7 +2,7 @@ import { Seo } from "../components/Seo";
 import { PageHero } from "../components/layout/PageHero";
 import { PRACTICE } from "../lib/practice";
 
-const LAST_UPDATED = "14 April 2026";
+const LAST_UPDATED = "20 October 2026";
 
 export function Terms() {
   return (
@@ -26,12 +26,6 @@ export function Terms() {
                         prose-li:text-muted-foreground prose-li:font-light prose-li:leading-relaxed
                         prose-strong:text-foreground prose-strong:font-semibold
                         prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
-          <p className="lead text-base text-muted-foreground border-l-4 border-primary pl-4 py-2 italic">
-            This is a working draft. Have a solicitor review it before launch —
-            health practice websites have specific obligations your lawyer will
-            want to tailor to your situation.
-          </p>
-
           <h2>1. Acceptance</h2>
           <p>
             By accessing or using the {PRACTICE.name} website (the "site"), you

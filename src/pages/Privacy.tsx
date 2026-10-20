@@ -2,7 +2,7 @@ import { Seo } from "../components/Seo";
 import { PageHero } from "../components/layout/PageHero";
 import { PRACTICE } from "../lib/practice";
 
-const LAST_UPDATED = "14 April 2026";
+const LAST_UPDATED = "20 October 2026";
 
 export function Privacy() {
   return (
@@ -26,13 +26,6 @@ export function Privacy() {
                         prose-li:text-muted-foreground prose-li:font-light prose-li:leading-relaxed
                         prose-strong:text-foreground prose-strong:font-semibold
                         prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
-          <p className="lead text-base text-muted-foreground border-l-4 border-primary pl-4 py-2 italic">
-            This policy is a working draft and should be reviewed by a solicitor
-            before launch. Dental practices have additional obligations under
-            health records legislation that your legal adviser will want to
-            tailor.
-          </p>
-
           <h2>1. About this policy</h2>
           <p>
             {PRACTICE.name} ("we", "us", "our") is committed to protecting your
@@ -113,6 +106,15 @@ export function Privacy() {
             out-of-date, incomplete, or misleading. To make a request, contact
             us using the details below. We may charge a reasonable fee for
             copies of records, and we will respond within 30 days.
+          </p>
+          <p>
+            Access requests may include your X-rays and 3D CBCT scans. You may
+            also ask us to provide information to another treating practitioner.
+            We may need to verify your identity and any representative's
+            authority before releasing information. Requests are considered in
+            accordance with applicable privacy law. If access is refused, we
+            will explain the reasons and available complaint options, except
+            where the law permits otherwise.
           </p>
 
           <h2>9. Making a complaint</h2>

@@ -166,8 +166,10 @@ export function DentalImplants() {
           </div>
 
           <p className="mt-10 text-xs text-muted-foreground italic max-w-3xl leading-relaxed">
-            Our 3D CBCT scans are clinical files used for internal surgical
-            planning only and are not available for external download.
+            To request access to your 3D CBCT scans, or transfer to another
+            treating practitioner, please contact the practice. Requests are
+            handled in accordance with applicable privacy law and may require
+            identity and authority checks.
           </p>
         </div>
       </section>

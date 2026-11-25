@@ -90,7 +90,7 @@ export function WelcomePane() {
 
         {/* Live site link */}
         <a
-          href="https://leichhardtdental.com.au"
+          href="https://leichhardtdentist.com"
           target="_blank"
           rel="noreferrer"
           style={{

@@ -5,7 +5,7 @@ export function VisitWebsiteAction() {
     label: "Visit website",
     icon: LaunchIcon,
     onHandle: () => {
-      window.open("https://leichhardtdental.com.au", "_blank", "noopener,noreferrer");
+      window.open("https://leichhardtdentist.com", "_blank", "noopener,noreferrer");
     },
   };
 }

@@ -35,6 +35,12 @@ const Overdentures = lazy(() =>
     default: m.Overdentures,
   }))
 );
+const BlogIndex = lazy(() =>
+  import("./pages/BlogIndex").then((m) => ({ default: m.BlogIndex }))
+);
+const BlogPost = lazy(() =>
+  import("./pages/BlogPost").then((m) => ({ default: m.BlogPost }))
+);
 const NotFound = lazy(() =>
   import("./pages/NotFound").then((m) => ({ default: m.NotFound }))
 );
@@ -64,6 +70,8 @@ export const router = createBrowserRouter([
       { path: "/contact", element: withSuspense(<Contact />) },
       { path: "/privacy", element: withSuspense(<Privacy />) },
       { path: "/terms", element: withSuspense(<Terms />) },
+      { path: "/blog", element: withSuspense(<BlogIndex />) },
+      { path: "/blog/:slug", element: withSuspense(<BlogPost />) },
       { path: "/services/general-dentistry", element: withSuspense(<GeneralDentistry />) },
       { path: "/services/dental-implants", element: withSuspense(<DentalImplants />) },
       { path: "/services/same-day-smile", element: withSuspense(<SameDaySmile />) },

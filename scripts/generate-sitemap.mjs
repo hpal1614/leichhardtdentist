@@ -3,7 +3,7 @@
  * slugs defined in src/lib/pillar-fallbacks.ts, so the sitemap can never drift
  * from the actual site. Runs automatically before each build (see package.json).
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
@@ -11,7 +11,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = "https://leichhardtdentist.com";
 
 // Static, indexable routes (everything that isn't a /services/* page).
-const staticPaths = ["/", "/about", "/contact", "/privacy", "/terms"];
+const staticPaths = ["/", "/about", "/contact", "/privacy", "/terms", "/blog"];
 
 // Sub-pages that resolve to a redirect — exclude so we never submit a 3xx.
 const excludeSubKeys = new Set(["general-dentistry/ceramic-inlays-onlays"]);
@@ -39,6 +39,14 @@ for (const p of pillars) {
     if (excludeSubKeys.has(`${p.slug}/${sub}`)) continue;
     paths.push(`/services/${p.slug}/${sub}`);
   }
+}
+
+// Blog posts: one file per post in src/content/blog/posts, each with a
+// top-level `slug: "..."` line.
+const postsDir = resolve(root, "src/content/blog/posts");
+for (const file of readdirSync(postsDir).filter((f) => f.endsWith(".ts"))) {
+  const m = readFileSync(resolve(postsDir, file), "utf8").match(/^ {2}slug:\s*"([^"]+)"/m);
+  if (m) paths.push(`/blog/${m[1]}`);
 }
 
 // De-dupe while preserving order.

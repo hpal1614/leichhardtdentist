@@ -18,6 +18,7 @@ const services = [
 
 const practiceLinks = [
   { label: "About Dr. Nick", to: "/about" },
+  { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
 ];
 

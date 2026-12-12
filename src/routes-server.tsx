@@ -23,6 +23,8 @@ import { Orthodontics } from "./pages/services/Orthodontics";
 import { AllOnFourPage } from "./pages/services/AllOnFourPage";
 import { Overdentures } from "./pages/services/Overdentures";
 import { SubTreatmentPage } from "./pages/services/SubTreatmentPage";
+import { BlogIndex } from "./pages/BlogIndex";
+import { BlogPost } from "./pages/BlogPost";
 import { NotFound } from "./pages/NotFound";
 
 export const serverRoutes: RouteObject[] = [
@@ -34,6 +36,8 @@ export const serverRoutes: RouteObject[] = [
       { path: "contact", Component: Contact },
       { path: "privacy", Component: Privacy },
       { path: "terms", Component: Terms },
+      { path: "blog", Component: BlogIndex },
+      { path: "blog/:slug", Component: BlogPost },
       { path: "services/general-dentistry", Component: GeneralDentistry },
       { path: "services/dental-implants", Component: DentalImplants },
       { path: "services/same-day-smile", Component: SameDaySmile },

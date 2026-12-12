@@ -59,12 +59,23 @@ export function BlogPost() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-[1.08] tracking-tight mb-8">
             {post.title}
           </h1>
-          <p className="text-sm text-muted-foreground">
-            By <span className="text-foreground font-medium">{post.author.name}</span>,{" "}
-            {post.author.role} ({post.author.qualifications})
-            <span aria-hidden="true"> · </span>
-            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-          </p>
+          <div className="flex items-center gap-4">
+            {post.author.photo && (
+              <img
+                src={post.author.photo}
+                alt={post.author.name}
+                width={64}
+                height={64}
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover object-top shrink-0 ring-1 ring-border"
+              />
+            )}
+            <p className="text-sm text-muted-foreground">
+              By <span className="text-foreground font-medium">{post.author.name}</span>,{" "}
+              {post.author.role} ({post.author.qualifications})
+              <span aria-hidden="true"> · </span>
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            </p>
+          </div>
         </div>
       </section>
 

@@ -17,7 +17,13 @@ export type BlogPost = {
   /** Publish date, YYYY-MM-DD. */
   date: string;
   /** Must match the name + role used elsewhere on the site (AHPRA). */
-  author: { name: string; role: string; qualifications: string };
+  author: {
+    name: string;
+    role: string;
+    qualifications: string;
+    /** Optional headshot, imported from src/assets. Shown beside the byline. */
+    photo?: string;
+  };
   /** Short summary for the /blog list. */
   excerpt: string;
   /**

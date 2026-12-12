@@ -1,4 +1,5 @@
 import type { BlogPost } from "../types";
+import drNickImg from "../../../assets/dr-nick.jpg";
 
 // Written by Dr Nick Kulkarni (sent 4 Dec 2026). Wording kept as supplied;
 // only placeholders were turned into site links and the SEO fields trimmed.
@@ -15,6 +16,7 @@ const post: BlogPost = {
     role: "Principal Dentist",
     qualifications:
       "BDS · GradDipClinDent (Oral Implants) · MSc Prosthodontics · Fellow ICOI",
+    photo: drNickImg,
   },
   excerpt:
     "Practically everyone walking through our doors carries some level of nervousness. Here is how a gentle, patient-led approach puts you in control of your care.",

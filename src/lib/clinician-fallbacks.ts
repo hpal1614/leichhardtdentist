@@ -3,6 +3,7 @@ import drNickImg from "../assets/dr-nick.jpg";
 import silvinaImg from "../assets/silvina.jpg";
 import leahImg from "../assets/leah.jpg";
 import drJimmyImg from "../assets/dr-jimmy.jpg";
+import drAnnaImg from "../assets/dr-anna.jpg";
 
 export const NICK: ClinicianData = {
   name: "Dr. Nick Kulkarni",
@@ -89,4 +90,28 @@ export const JIMMY: ClinicianData = {
   order: 4,
 };
 
-export const ALL_CLINICIANS: ClinicianData[] = [NICK, SILVINA, LEAH, JIMMY];
+export const ANNA: ClinicianData = {
+  name: "Dr. Anna Yip",
+  role: "General Dentist & Cosmetic Dentistry",
+  isPrincipal: false,
+  qualifications:
+    "BSc (UCLA) · Graduate Diploma in Dentistry (Griffith University) · Languages: English, Cantonese, Mandarin",
+  focus:
+    "General and cosmetic dentistry, from composite bonding to smile makeovers, with a conservative approach. A gentle, unhurried manner with anxious patients, and a particular understanding of expectant mothers and young families.",
+  bio: null,
+  bioFallback: [
+    "With a meticulous eye for detail and a warm, empathetic approach, Dr Anna Yip is dedicated to helping patients achieve healthy smiles they can carry with confidence. Her philosophy aligns with the core ethos of Leichhardt Dental Centre: careful, precise dental work, explaining every detail transparently, and taking the time required to do it right.",
+    "Dr Anna's path to dentistry is defined by an international background and a deep commitment to her clinical training. After growing up in Hong Kong, she earned a Bachelor of Science from the University of California, Los Angeles (UCLA). Relocating to Australia to pursue her passion for oral health, she graduated with a Graduate Diploma in Dentistry from Griffith University, where her academic results earned her membership of the Golden Key International Honour Society.",
+    "When she isn't at the clinic, Anna finds joy in motherhood and loves spending her weekends making memories with her family and her 15-month-old son. She is also an avid reader and loves the patient art of baking fresh sourdough bread from scratch. She believes that the focus, discipline, and attention to detail required in baking mirror the fine coordination she brings to her restorative dental treatments every day.",
+    "A Calm, Safe Space: Having experienced severe dental anxiety herself as a child, Dr Anna knows firsthand how daunting a seat in the dental chair can feel. This personal understanding drives her passion for changing the narrative around dental care. She is known for her gentle approach and soothing nature, prioritising a relaxed environment where your feelings are validated and your comfort always comes first.",
+    "Connecting with Families: As a mother herself, Anna brings a deep level of empathy and real-world understanding to the clinic. She finds immense joy in connecting with patients who are mothers or pregnant women, understanding firsthand the unique dental considerations, busy schedules, and care required during these chapters of life. Whether she is reassuring an expectant mother or helping a family navigate their child's early dental habits, she naturally creates a comforting, relatable space for parents.",
+    "Natural-Looking Dentistry: Dr Anna focuses on general and cosmetic dentistry, with treatments ranging from composite bonding to custom smile makeovers. Her approach to aesthetic dentistry is conservative: she believes enhancements should complement and harmonise with your individual features rather than overpower them. Her goal is dentistry that looks natural and balanced. Individual results vary and are discussed at consultation.",
+    "Communication is at the heart of Dr Anna's practice. Fluent in English, Cantonese, and Mandarin, she takes pride in connecting with patients from all walks of life and diverse cultural backgrounds. She believes in true collaborative care, taking the time to map out your treatment path in clear, simple language so you can move forward comfortably at your own pace.",
+  ],
+  quote:
+    "Having experienced dental anxiety myself, my priority is to create a safe, relaxed space for every patient. I believe good cosmetic dentistry is conservative: carefully taking the time to craft natural, balanced results that work in harmony with your unique features.",
+  portrait: drAnnaImg,
+  order: 5,
+};
+
+export const ALL_CLINICIANS: ClinicianData[] = [NICK, SILVINA, LEAH, JIMMY, ANNA];

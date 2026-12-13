@@ -10,7 +10,7 @@ A multi-page React/Vite marketing site for an Australian dental practice (Leichh
 - Tailwind CSS 3 + a minimal shadcn set in [src/components/ui/](src/components/ui/) (accordion + button only)
 - Motion (Framer Motion) for animation; `MotionConfig reducedMotion="user"` in App.tsx
 - Sanity CMS (`useSanityDoc` + static fallbacks in `src/lib/*-fallbacks.ts`; Studio mounted at `/studio`)
-- Cloudinary for all video + most imagery (`src/lib/cloudinary.ts` adds `q_auto,f_auto,vc_auto,w_,c_limit`)
+- Video is self-hosted on Cloudflare R2 (bucket `leichhardt-media`, served at `media.leichhardtdentist.com`; URLs in `src/lib/media.ts`, files encoded and uploaded by `scripts/migrate-videos-to-r2.sh`). Most imagery is still on Cloudinary (`src/lib/cloudinary.ts` adds `q_auto,f_auto,w_,c_limit`)
 - Booking = external Centaur/D4W portal via `src/lib/booking.ts` (`BOOKING_LINK_PROPS`); contact form sends via EmailJS from `src/pages/Contact.tsx` (recipient is configured in the EmailJS template, not in the repo)
 - Deployed on Vercel (`vercel.json` rewrites everything to `index.html`)
 
@@ -59,7 +59,7 @@ See [.claude/context/ahpra-compliance.md](.claude/context/ahpra-compliance.md) f
 - Tailwind utility classes only (no CSS modules, no inline `style` except dynamic values)
 - Use `text-primary-bright` (not `text-primary`) for small orange text on dark `#1a1a1a` sections — the default primary fails WCAG contrast there
 - Fonts are loaded per-weight in [src/index.css](src/index.css) — if you use a new `font-*` weight, import that weight or the browser will synthesize it
-- Ambient/looping videos: no `autoPlay` attribute — use `useAmbientVideo` (`src/lib/useAmbientVideo.ts`) + `preload="none"` + a Cloudinary poster so nothing downloads until near the viewport
+- Ambient/looping videos: no `autoPlay` attribute — use `useAmbientVideo` (`src/lib/useAmbientVideo.ts`) + `preload="none"` + a poster frame (from `src/lib/media.ts`) so nothing downloads until near the viewport
 - Keep animations in Motion, not CSS keyframes; JS smooth-scrolling must check `prefersReducedMotion()`
 - Image fallback via [src/components/figma/ImageWithFallback.tsx](src/components/figma/ImageWithFallback.tsx)
 - Phone/address/hours/booking URL only ever come from `src/lib/practice.ts` / `src/lib/booking.ts`

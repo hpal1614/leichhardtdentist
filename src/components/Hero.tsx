@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ClinicianPortrait } from "./clinician/ClinicianPortrait";
 import { optimizeVideoUrl } from "../lib/cloudinary";
+import { VIDEOS } from "../lib/media";
 import { useAmbientVideo, prefersReducedMotion } from "../lib/useAmbientVideo";
 import { BOOKING_LINK_PROPS } from "../lib/booking";
 import { useSanityDoc } from "../lib/useSanityDoc";
@@ -11,13 +12,13 @@ import { CLINICIANS_QUERY } from "../lib/queries";
 import { clinicianAnchor, mergeClinicians, type ClinicianSanity } from "../lib/clinician";
 import { ALL_CLINICIANS } from "../lib/clinician-fallbacks";
 
-const DEFAULT_HERO_VIDEO =
-  "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/home/hero/hero-main.mp4";
+// Served from R2. The file is already trimmed to the 37 s loop point when it is
+// encoded (scripts/migrate-videos-to-r2.sh), so the native `loop` attribute
+// loops cleanly — no runtime seek needed.
+const DEFAULT_HERO_VIDEO = VIDEOS.heroMain.src;
 
-// Cloudinary trims the delivered hero clip to this many seconds (eo_) so the
-// browser never downloads the longer source tail. Because the file itself ends
-// here, the native `loop` attribute loops cleanly at this point — no runtime
-// seek needed.
+// Only applies if a Cloudinary URL comes back from the CMS: Cloudinary then
+// trims the delivered clip to this many seconds (eo_).
 const HERO_LOOP_END_SECONDS = 37;
 
 const DEFAULTS = {
@@ -68,7 +69,9 @@ export function Hero({ data }: HeroProps = {}) {
     ? rawVideo
         .replace("/video/upload/", "/video/upload/so_2,w_1600,q_auto,f_auto/")
         .replace(/\.(mp4|mov|webm|m4v)$/i, ".jpg")
-    : undefined;
+    : rawVideo === VIDEOS.heroMain.src
+      ? VIDEOS.heroMain.poster
+      : undefined;
   const primaryCta = data?.primaryCtaLabel || DEFAULTS.primaryCtaLabel;
   const secondaryCta = data?.secondaryCtaLabel || DEFAULTS.secondaryCtaLabel;
   const secondaryAnchor =

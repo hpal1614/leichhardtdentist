@@ -1,4 +1,5 @@
 import type { PillarData } from "./pillar";
+import { VIDEOS } from "./media";
 
 import clinic1 from "../assets/clinic-1.jpg";
 import clinic2 from "../assets/clinic-2.webp";
@@ -717,7 +718,7 @@ export const SAME_DAY_SMILE: PillarData = {
       // Plays inline, muted + looped. Poster reuses the shared Same Day Smile
       // branded title card (same thumbnail as the veneers hero) for consistency.
       videoUrl:
-        "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/single-visit-crowns/cerec-same-day/same-day-crown-hero.mp4",
+        VIDEOS.sameDayCrownHero.src,
       videoPoster:
         "https://res.cloudinary.com/dzydzte9h/image/upload/q_auto,f_auto/dental-website/same-day-smile/crowns-card.png",
       imageUrl:
@@ -751,7 +752,7 @@ export const SAME_DAY_SMILE: PillarData = {
       // design workflow. Poster auto-generated from a video frame for now;
       // swap videoPoster for the client-supplied thumbnail when provided.
       videoUrl:
-        "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/same-day-smile/cerec-crowns-veneers/same-day-smile-hero.mp4",
+        VIDEOS.sameDaySmileHero.src,
       // The hero video ships without an audio track; this soundtrack is played
       // in sync with it and becomes audible when the viewer unmutes.
       audioUrl: "/audio/same-day-veneers.mp3",
@@ -855,9 +856,9 @@ export const SAME_DAY_SMILE: PillarData = {
       // Philips Zoom lifestyle clip (4:5) — replaces the old generic whitening
       // case photo. Opens in the lightbox from the hero.
       videoUrl:
-        "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/same-day-smile/zoom/explore-ad.mp4",
+        VIDEOS.zoomExploreAd.src,
       videoPoster:
-        "https://res.cloudinary.com/dzydzte9h/video/upload/so_3,q_auto,f_auto/dental-website/same-day-smile/zoom/explore-ad.jpg",
+        VIDEOS.zoomExploreAd.poster,
       gallery: [
         "https://res.cloudinary.com/dzydzte9h/image/upload/q_auto,f_auto/dental-website/same-day-smile/zoom/lifestyle-couple-embrace.jpg",
         "https://res.cloudinary.com/dzydzte9h/image/upload/q_auto,f_auto/dental-website/same-day-smile/zoom/lifestyle-bride-bouquet.jpg",

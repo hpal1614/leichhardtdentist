@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Button } from "./ui/button";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { optimizeVideoUrl, videoPosterUrl } from "../lib/cloudinary";
+import { VIDEOS } from "../lib/media";
 
 interface VideoSegment {
     start: number;
@@ -33,9 +34,9 @@ const stories: Story[] = [
         quote: "",
         // Poster frame derived from the case video itself — never stock imagery
         // in a section that asserts "cases shown are real".
-        image: "https://res.cloudinary.com/dzydzte9h/video/upload/so_24,w_800,q_auto,f_auto/dental-website/home/case-studies/story-of-transformation.jpg",
+        image: VIDEOS.storyOfTransformation.poster,
         type: "video",
-        videoSrc: "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/home/case-studies/story-of-transformation.mp4",
+        videoSrc: VIDEOS.storyOfTransformation.src,
         thumbnailTime: 24,
     },
     {
@@ -44,9 +45,9 @@ const stories: Story[] = [
         treatment: "All on 4",
         patient: "",
         quote: "",
-        image: "https://res.cloudinary.com/dzydzte9h/video/upload/so_18,w_800,q_auto,f_auto/dental-website/home/case-studies/all-on-4-case.jpg",
+        image: VIDEOS.allOn4Case.poster,
         type: "video",
-        videoSrc: "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/home/case-studies/all-on-4-case.mp4",
+        videoSrc: VIDEOS.allOn4Case.src,
         thumbnailTime: 18, // poster frame shown when paused
         segments: [
             { start: 18, end: 26 }, // starts where the poster is
@@ -59,9 +60,9 @@ const stories: Story[] = [
         treatment: "Same Day Smile",
         patient: "",
         quote: "",
-        image: "https://res.cloudinary.com/dzydzte9h/video/upload/so_4,w_800,q_auto,f_auto/dental-website/home/case-studies/same-day-smile-story.jpg",
+        image: VIDEOS.sameDaySmileStory.poster,
         type: "video",
-        videoSrc: "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/home/case-studies/same-day-smile-story.mp4",
+        videoSrc: VIDEOS.sameDaySmileStory.src,
         thumbnailTime: 4, // poster frame shown when paused (clip is only ~12.4s, plays full on loop)
     },
     {
@@ -195,7 +196,9 @@ function VideoStoryCard({ story }: { story: Story }) {
             <video
                 ref={videoRef}
                 src={optimizeVideoUrl(story.videoSrc, { width: 900 })}
-                poster={videoPosterUrl(story.videoSrc, { second: story.thumbnailTime ?? 0, width: 900 })}
+                // R2 clips carry their own poster (story.image); videoPosterUrl only
+                // builds one for a Cloudinary URL.
+                poster={videoPosterUrl(story.videoSrc, { second: story.thumbnailTime ?? 0, width: 900 }) ?? story.image}
                 className={`w-full h-full object-cover transition-all duration-300 group-hover:scale-105 ${opacity === 0 ? 'opacity-0' : 'opacity-100'}`}
                 loop={segments.length === 0} // Native loop only if no segments
                 muted={isMuted}

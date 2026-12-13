@@ -43,3 +43,6 @@ audit-screenshots/
 
 # SSR prerender build artifact
 dist-server
+
+# Video downloads made by scripts/migrate-videos-to-r2.sh (they live in R2)
+r2-media/

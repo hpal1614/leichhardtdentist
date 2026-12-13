@@ -6,13 +6,12 @@ import { Button } from "./ui/button";
 import { VideoLightbox } from "./VideoLightbox";
 import { useAmbientVideo } from "../lib/useAmbientVideo";
 import clinic1 from "../assets/clinic-1.jpg";
+import { VIDEOS } from "../lib/media";
 
-const AMBIENT_VIDEO =
-    "https://res.cloudinary.com/dzydzte9h/video/upload/q_auto,f_auto,vc_auto,w_1280,c_limit/dental-website/home/hero/ambient.mov";
+const AMBIENT_VIDEO = VIDEOS.clinicAmbient.src;
 
 // Still frame served instantly while the video defers/buffers.
-const AMBIENT_POSTER =
-    "https://res.cloudinary.com/dzydzte9h/video/upload/so_0,w_1280,q_auto,f_auto/dental-website/home/hero/ambient.jpg";
+const AMBIENT_POSTER = VIDEOS.clinicAmbient.poster;
 
 const features = [
     { label: "Natural Light", description: "Floor-to-ceiling windows" },

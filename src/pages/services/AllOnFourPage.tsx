@@ -28,14 +28,14 @@ import { usePractice } from "../../lib/usePractice";
 
 import drNickImg from "../../assets/dr-nick.jpg";
 import clinic2 from "../../assets/clinic-2.webp";
+import { VIDEOS } from "../../lib/media";
 
 const SLUG = "all-on-4-implants";
 
 // The All-on-4 explainer (DENTAL PROJ 2 — close-up before/afters with description)
 // lives only on this page, not on the homepage. The "Story of Transformation"
 // narrative video is on the homepage's Stories of Transformation section instead.
-const HERO_VIDEO =
-  "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/all-on-4/before-and-after/dr-nick-explainer.mp4";
+const HERO_VIDEO = VIDEOS.drNickExplainer.src;
 // Poster: matches the All-on-4 card on the parent /services/dental-implants
 // grid so the visual reads as the same treatment.
 const HERO_VIDEO_POSTER =

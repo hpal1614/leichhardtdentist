@@ -137,7 +137,7 @@ const homeHero = {
   subhead:
     "Twenty-five years of practice. A calm room. Evidence-based care — delivered one patient at a time.",
   videoUrl:
-    "https://res.cloudinary.com/dzydzte9h/video/upload/dental-website/home/hero/hero-main.mp4",
+    "https://media.leichhardtdentist.com/videos/hero-main.mp4",
   primaryCtaLabel: "Book an appointment online",
   secondaryCtaLabel: "Meet Our Team",
   secondaryCtaAnchor: "/about",

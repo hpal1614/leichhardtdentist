@@ -1,6 +1,6 @@
 /**
  * The site's own video files, served from the Cloudflare R2 bucket
- * "leichhardt-media" through its custom domain (media.leichhardtdentist.com).
+ * "leichhardtdentist" through its custom domain (media.leichhardtdentist.com).
  *
  * Each clip is encoded once, ahead of time, by scripts/migrate-videos-to-r2.sh
  * (H.264 MP4 capped at the width it is shown at, plus a JPG poster frame), so

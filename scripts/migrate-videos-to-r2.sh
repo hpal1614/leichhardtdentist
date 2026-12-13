@@ -16,7 +16,7 @@
 #      cache header.
 #
 # Options (environment variables):
-#   R2_BUCKET=name     bucket to upload to        (default: leichhardt-media)
+#   R2_BUCKET=name     bucket to upload to        (default: leichhardtdentist)
 #   SKIP_UPLOAD=1      download only, upload nothing
 #   OUT_DIR=path       where downloads are kept   (default: r2-media/videos)
 #
@@ -24,7 +24,7 @@
 
 set -euo pipefail
 
-BUCKET="${R2_BUCKET:-leichhardt-media}"
+BUCKET="${R2_BUCKET:-leichhardtdentist}"
 OUT="${OUT_DIR:-r2-media/videos}"
 CLD="https://res.cloudinary.com/dzydzte9h/video/upload"
 CACHE="public, max-age=31536000, immutable"

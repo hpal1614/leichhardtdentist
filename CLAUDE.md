@@ -10,7 +10,7 @@ A multi-page React/Vite marketing site for an Australian dental practice (Leichh
 - Tailwind CSS 3 + a minimal shadcn set in [src/components/ui/](src/components/ui/) (accordion + button only)
 - Motion (Framer Motion) for animation; `MotionConfig reducedMotion="user"` in App.tsx
 - Sanity CMS (`useSanityDoc` + static fallbacks in `src/lib/*-fallbacks.ts`; Studio mounted at `/studio`)
-- Video is self-hosted on Cloudflare R2 (bucket `leichhardt-media`, served at `media.leichhardtdentist.com`; URLs in `src/lib/media.ts`, files encoded and uploaded by `scripts/migrate-videos-to-r2.sh`). Most imagery is still on Cloudinary (`src/lib/cloudinary.ts` adds `q_auto,f_auto,w_,c_limit`)
+- Video is self-hosted on Cloudflare R2 (bucket `leichhardtdentist`, served at `media.leichhardtdentist.com`; URLs in `src/lib/media.ts`, files encoded and uploaded by `scripts/migrate-videos-to-r2.sh`). Most imagery is still on Cloudinary (`src/lib/cloudinary.ts` adds `q_auto,f_auto,w_,c_limit`)
 - Booking = external Centaur/D4W portal via `src/lib/booking.ts` (`BOOKING_LINK_PROPS`); contact form sends via EmailJS from `src/pages/Contact.tsx` (recipient is configured in the EmailJS template, not in the repo)
 - Deployed on Vercel (`vercel.json` rewrites everything to `index.html`)
 
